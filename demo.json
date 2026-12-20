@@ -1,0 +1,15 @@
+{
+  "currency": "EUR",
+  "balance": 50000,
+  "allowance": 20000,
+  "ceiling": 12000,
+  "threshold": 10000,
+  "payees": [71, 72],
+  "approvers": {"first": 101, "second": 102, "operator": 103},
+  "requests": [
+    {"ticket": 1, "beneficiary": 71, "amount": 10000, "flagged": 0},
+    {"ticket": 2, "beneficiary": 72, "amount": 500, "flagged": 1},
+    {"ticket": 3, "beneficiary": 99, "amount": 50, "flagged": 0},
+    {"ticket": 4, "beneficiary": 72, "amount": 9800, "flagged": 0}
+  ]
+}

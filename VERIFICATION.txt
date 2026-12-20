@@ -1,0 +1,30 @@
+source_contracts UNSAT
+missing_return_or_overflow UNSAT
+admission UNSAT
+exact UNSAT
+atomic UNSAT
+limits UNSAT
+positive UNSAT
+whitelist UNSAT
+dual_control UNSAT
+escalation UNSAT
+freshness UNSAT
+no_replay UNSAT
+conservation UNSAT
+history_step UNSAT
+source_equals_mir UNSAT
+Detected no_replay ticket <= last => ticket < last
+Detected whitelist beneficiary == 0 || => [removed]
+Detected whitelist || beneficiary != listed => [removed]
+Detected positive amount == 0 || => [removed]
+Detected missing_return_or_overflow amount > balance || => [removed]
+Detected missing_return_or_overflow amount > remaining || => [removed]
+Detected limits || amount > ceiling => [removed]
+Detected dual_control vote_a != ticket || => [removed]
+Detected dual_control || vote_b != ticket => [removed]
+Detected escalation amount < threshold => amount <= threshold
+Detected escalation flagged == 0 && => [removed]
+Detected escalation review == ticket => review > 0
+Detected history_step balance - amount, => balance,
+Detected freshness ticket, amount, 1 => last, amount, 1
+Detected atomic remaining, last, 0 => remaining, ticket, 0
