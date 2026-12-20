@@ -1,0 +1,35 @@
+// One ordered stream. Vote slots attest to immutable payment IDs.
+#[total]
+pub fn step(
+    balance: u64, remaining: u64, last: u64, ticket: u64,
+    beneficiary: u64, listed: u64, amount: u64, ceiling: u64,
+    threshold: u64, flagged: u64, vote_a: u64, vote_b: u64, review: u64,
+) -> (u64, u64, u64, u64, u64)
+    ensures { result.4 ≤ 1 }
+    ensures funds { result.0 + result.3 ≡ balance }
+    ensures allowance { result.1 + result.3 ≡ remaining }
+    ensures debit { result.4 ≡ 1 → (result.3 ≡ amount) × (0 < amount) × (amount ≤ ceiling) }
+    ensures fresh { result.4 ≡ 1 → (last < ticket) × (result.2 ≡ ticket) }
+    ensures payee { result.4 ≡ 1 → (0 < beneficiary) × (beneficiary ≡ listed) }
+    ensures quorum { result.4 ≡ 1 → (vote_a ≡ ticket) × (vote_b ≡ ticket) }
+    ensures large { result.4 ≡ 1 → threshold ≤ amount → review ≡ ticket }
+    ensures alert { result.4 ≡ 1 → 0 < flagged → review ≡ ticket }
+    ensures denied { result.4 ≡ 0 → (result.0 ≡ balance) × (result.1 ≡ remaining) × (result.2 ≡ last) × (result.3 ≡ 0) }
+    ensures ordinary { last < ticket → 0 < beneficiary → beneficiary ≡ listed → 0 < amount → amount ≤ balance → amount ≤ remaining → amount ≤ ceiling → vote_a ≡ ticket → vote_b ≡ ticket → flagged ≡ 0 → amount < threshold → result.4 ≡ 1 }
+    ensures reviewed { last < ticket → 0 < beneficiary → beneficiary ≡ listed → 0 < amount → amount ≤ balance → amount ≤ remaining → amount ≤ ceiling → vote_a ≡ ticket → vote_b ≡ ticket → review ≡ ticket → result.4 ≡ 1 }
+{
+    let reject = (balance, remaining, last, 0, 0);
+    if ticket <= last || beneficiary == 0 || beneficiary != listed {
+        return reject;
+    }
+    if amount == 0 || amount > balance || amount > remaining || amount > ceiling {
+        return reject;
+    }
+    if vote_a != ticket || vote_b != ticket {
+        return reject;
+    }
+    if review == ticket || (flagged == 0 && amount < threshold) {
+        return (balance - amount, remaining - amount, ticket, amount, 1);
+    }
+    reject
+}
